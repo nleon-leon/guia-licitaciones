@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Licitaciones en Chile — Guía Interactiva</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/tabler-icons.min.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy:   #0D2B55;
+    --teal:   #0F6E56;
+    --teal-l: #E1F5EE;
+    --teal-m: #1D9E75;
+    --blue:   #185FA5;
+    --blue-l: #E6F1FB;
+    --amber:  #854F0B;
+    --amber-l:#FAEEDA;
+    --amber-m:#EF9F27;
+    --red:    #A32D2D;
+    --red-l:  #FCEBEB;
+    --gray:   #5F5E5A;
+    --gray-l: #F1EFE8;
+    --gray-d: #2C2C2A;
+    --border: #D3D1C7;
+    --white:  #FFFFFF;
+    --text:   #1E293B;
+    --text-m: #5F5E5A;
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #F8F9FA;
+    color: var(--text);
+    line-height: 1.7;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--navy);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    height: 58px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.18);
+  }
+  nav .brand {
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: .02em;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  nav a {
+    color: #B5D4F4;
+    text-decoration: none;
+    font-size: .82rem;
+    white-space: nowrap;
+    transition: color .2s;
+  }
+  nav a:hover { color: #fff; }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, #1A4A8A 60%, #0F6E56 100%);
+    color: #fff;
+    padding: 5rem 2rem 4rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.05);
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: -60px;
+    width: 240px; height: 240px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.04);
+  }
+  .hero h1 { font-size: 2.4rem; font-weight: 800; margin-bottom: .75rem; }
+  .hero p  { font-size: 1.1rem; color: #B5D4F4; max-width: 620px; margin: 0 auto 2rem; }
+  .hero .badges { display: flex; gap: .75rem; justify-content: center; flex-wrap: wrap; }
+  .badge {
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.22);
+    color: #fff;
+    padding: .35rem .9rem;
+    border-radius: 20px;
+    font-size: .78rem;
+    font-weight: 600;
+    letter-spacing: .04em;
+  }
+
+  /* MAIN */
+  main { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem 4rem; }
+  section { padding: 3.5rem 0 1.5rem; }
+  .section-label {
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--teal-m);
+    margin-bottom: .4rem;
+  }
+  h2 { font-size: 1.7rem; font-weight: 700; color: var(--navy); margin-bottom: .5rem; }
+  h3 { font-size: 1.15rem; font-weight: 700; color: var(--navy); margin-bottom: .4rem; }
+  .lead { font-size: 1.05rem; color: var(--text-m); max-width: 780px; margin-bottom: 2rem; }
+
+  /* DEFINITION CARD */
+  .def-card {
+    background: var(--blue-l);
+    border: 1px solid #B5D4F4;
+    border-left: 5px solid var(--blue);
+    border-radius: var(--radius);
+    padding: 1.5rem 1.75rem;
+    margin-bottom: 2rem;
+  }
+  .def-card p { color: #0C447C; font-size: 1.02rem; }
+
+  /* INFO GRID */
+  .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem; margin-bottom: 2.5rem; }
+  .info-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.5rem;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .info-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,.09); }
+  .info-card .icon {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    margin-bottom: .85rem;
+  }
+  .info-card .icon.teal  { background: var(--teal-l);  color: var(--teal); }
+  .info-card .icon.blue  { background: var(--blue-l);  color: var(--blue); }
+  .info-card .icon.amber { background: var(--amber-l); color: var(--amber); }
+  .info-card .icon.red   { background: var(--red-l);   color: var(--red); }
+  .info-card p { font-size: .9rem; color: var(--text-m); margin-top: .35rem; }
+
+  /* TABS */
+  .tabs { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+  .tab-btn {
+    padding: .5rem 1.2rem;
+    border-radius: 24px;
+    border: 1.5px solid var(--border);
+    background: var(--white);
+    color: var(--text-m);
+    font-size: .88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .2s;
+  }
+  .tab-btn.active { background: var(--navy); border-color: var(--navy); color: #fff; }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; animation: fadeIn .3s ease; }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* COMPARISON TABLE */
+  .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  @media (max-width: 620px) { .compare-grid { grid-template-columns: 1fr; } }
+  .compare-card {
+    background: var(--white);
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .compare-card.pub { border-color: var(--blue); }
+  .compare-card.priv { border-color: var(--teal); }
+  .compare-header {
+    padding: 1rem 1.5rem;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .compare-header.pub  { background: var(--navy); color: #fff; }
+  .compare-header.priv { background: var(--teal); color: #fff; }
+  .compare-header i { font-size: 24px; }
+  .compare-header h3 { color: #fff; margin: 0; font-size: 1.05rem; }
+  .compare-body { padding: 1.25rem 1.5rem; }
+  .compare-row {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: .55rem 0;
+    border-bottom: 1px solid var(--gray-l);
+    font-size: .92rem;
+  }
+  .compare-row:last-child { border-bottom: none; }
+  .compare-row i { font-size: 18px; flex-shrink: 0; margin-top: 2px; }
+  .compare-row i.pub-icon  { color: var(--blue); }
+  .compare-row i.priv-icon { color: var(--teal); }
+
+  /* PROCESS STEPS */
+  .steps { position: relative; padding-left: 2.5rem; }
+  .step {
+    position: relative;
+    margin-bottom: 1.75rem;
+    cursor: pointer;
+  }
+  .step::before {
+    content: '';
+    position: absolute;
+    left: -2.5rem;
+    top: 0; bottom: -1.75rem;
+    width: 2px;
+    background: var(--border);
+  }
+  .step:last-child::before { display: none; }
+  .step-dot {
+    position: absolute;
+    left: -2.95rem;
+    top: .2rem;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: var(--white);
+    border: 2px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: .65rem;
+    font-weight: 700;
+    color: var(--text-m);
+    transition: all .25s;
+  }
+  .step:hover .step-dot,
+  .step.open  .step-dot {
+    background: var(--navy); border-color: var(--navy); color: #fff;
+  }
+  .step-head {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: .85rem 1.25rem;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: border-color .2s;
+  }
+  .step:hover .step-head,
+  .step.open  .step-head { border-color: var(--navy); }
+  .step-head .step-title { font-weight: 600; font-size: .95rem; }
+  .step-head i { font-size: 18px; color: var(--text-m); transition: transform .25s; }
+  .step.open .step-head i { transform: rotate(180deg); }
+  .step-body {
+    display: none;
+    background: var(--gray-l);
+    border: 1px solid var(--border);
+    border-top: none;
+    border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+    padding: 1rem 1.25rem;
+    font-size: .9rem;
+    color: var(--text-m);
+  }
+  .step.open .step-body { display: block; animation: fadeIn .2s ease; }
+
+  /* NORMATIVA */
+  .norm-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; }
+  .norm-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.5rem;
+    border-top: 4px solid var(--navy);
+  }
+  .norm-card.teal-t  { border-top-color: var(--teal); }
+  .norm-card.amber-t { border-top-color: var(--amber-m); }
+  .norm-card.red-t   { border-top-color: var(--red); }
+  .norm-tag {
+    display: inline-block;
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    padding: .2rem .65rem;
+    border-radius: 12px;
+    margin-bottom: .6rem;
+  }
+  .norm-tag.law  { background: var(--blue-l);  color: var(--blue); }
+  .norm-tag.reg  { background: var(--teal-l);  color: var(--teal); }
+  .norm-tag.tech { background: var(--amber-l); color: var(--amber); }
+  .norm-tag.org  { background: var(--red-l);   color: var(--red); }
+  .norm-card p { font-size: .88rem; color: var(--text-m); margin-top: .4rem; }
+
+  /* EJEMPLOS */
+  .example-tabs { margin-bottom: 2rem; }
+  .ex-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin-bottom: 1rem;
+  }
+  .ex-header {
+    padding: 1rem 1.5rem;
+    background: var(--navy);
+    color: #fff;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .ex-header .ex-num {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.18);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: .9rem;
+  }
+  .ex-body { padding: 1.25rem 1.5rem; }
+  .ex-meta { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: .85rem; }
+  .pill {
+    font-size: .75rem;
+    font-weight: 600;
+    padding: .25rem .75rem;
+    border-radius: 12px;
+  }
+  .pill.blue  { background: var(--blue-l);  color: var(--blue); }
+  .pill.teal  { background: var(--teal-l);  color: var(--teal); }
+  .pill.amber { background: var(--amber-l); color: var(--amber); }
+  .ex-body p { font-size: .92rem; color: var(--text-m); }
+
+  /* GLOSARIO */
+  .glosario details {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    margin-bottom: .6rem;
+    overflow: hidden;
+  }
+  .glosario summary {
+    padding: .85rem 1.25rem;
+    font-weight: 600;
+    font-size: .93rem;
+    cursor: pointer;
+    background: var(--white);
+    display: flex; align-items: center; gap: 10px;
+    list-style: none;
+  }
+  .glosario summary::-webkit-details-marker { display: none; }
+  .glosario summary i { font-size: 18px; color: var(--blue); }
+  .glosario summary .arrow { margin-left: auto; font-size: 18px; color: var(--text-m); transition: transform .2s; }
+  .glosario details[open] summary .arrow { transform: rotate(180deg); }
+  .glosario .def { padding: .85rem 1.25rem 1rem; background: var(--gray-l); font-size: .9rem; color: var(--text-m); }
+
+  /* CTA */
+  .cta-band {
+    background: linear-gradient(135deg, var(--navy), #1A4A8A);
+    border-radius: var(--radius);
+    padding: 3rem 2rem;
+    text-align: center;
+    color: #fff;
+    margin-top: 3rem;
+  }
+  .cta-band h2 { color: #fff; font-size: 1.5rem; }
+  .cta-band p  { color: #B5D4F4; margin: .75rem 0 1.5rem; }
+  .cta-links { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .cta-link {
+    padding: .65rem 1.4rem;
+    border-radius: 24px;
+    font-size: .88rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all .2s;
+  }
+  .cta-link.primary { background: #fff; color: var(--navy); }
+  .cta-link.primary:hover { background: #E6F1FB; }
+  .cta-link.secondary { border: 1.5px solid rgba(255,255,255,.4); color: #fff; }
+  .cta-link.secondary:hover { background: rgba(255,255,255,.12); }
+
+  /* FOOTER */
+  footer {
+    background: var(--gray-d);
+    color: #B4B2A9;
+    text-align: center;
+    padding: 1.75rem;
+    font-size: .82rem;
+  }
+
+  /* SCROLL REVEAL */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .55s ease, transform .55s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* PROGRESS BAR */
+  #progress-bar {
+    position: fixed; top: 58px; left: 0; width: 0%; height: 3px;
+    background: var(--teal-m); z-index: 99; transition: width .1s linear;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="brand">
+    <i class="ti ti-building-community" aria-hidden="true" style="font-size:22px;"></i>
+    Licitaciones en Chile
+  </div>
+  <a href="#definicion">¿Qué es?</a>
+  <a href="#tipos">Tipos</a>
+  <a href="#proceso">Proceso</a>
+  <a href="#normativa">Normativa</a>
+  <a href="#ejemplos">Ejemplos</a>
+  <a href="#glosario">Glosario</a>
+</nav>
+
+<div id="progress-bar"></div>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>Licitaciones en Chile</h1>
+  <p>Guía interactiva sobre el sistema de compras públicas y privadas, marco legal y proceso en el sector construcción.</p>
+  <div class="badges">
+    <span class="badge"><i class="ti ti-scale" aria-hidden="true"></i> Ley 19.886</span>
+    <span class="badge"><i class="ti ti-building" aria-hidden="true"></i> Sector Construcción</span>
+    <span class="badge"><i class="ti ti-world" aria-hidden="true"></i> ChileCompra</span>
+    <span class="badge"><i class="ti ti-shield-check" aria-hidden="true"></i> MOP · MINVU</span>
+  </div>
+</div>
+
+<main>
+
+  <!-- DEFINICIÓN -->
+  <section id="definicion" class="reveal">
+    <div class="section-label">Fundamentos</div>
+    <h2>¿Qué es una licitación?</h2>
+    <p class="lead">Procedimiento formal mediante el cual una entidad pública o privada convoca a proveedores o contratistas a presentar ofertas para ejecutar obras, servicios o suministros, seleccionando la propuesta más conveniente según criterios preestablecidos.</p>
+
+    <div class="def-card">
+      <p><strong>Definición legal:</strong> Según la Ley N° 19.886, la licitación es el "procedimiento administrativo de carácter concursal mediante el cual la Administración del Estado realiza un llamado público, convocando a los interesados para que, sujetándose a las bases fijadas, formulen propuestas, entre las cuales seleccionará y aceptará la más conveniente."</p>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="icon teal"><i class="ti ti-trophy" aria-hidden="true"></i></div>
+        <h3>Objetivo principal</h3>
+        <p>Garantizar transparencia, competencia y eficiencia en el uso de recursos públicos y privados.</p>
+      </div>
+      <div class="info-card">
+        <div class="icon blue"><i class="ti ti-users" aria-hidden="true"></i></div>
+        <h3>Participantes clave</h3>
+        <p>Mandante (quien licita), oferentes (empresas que postulan) y organismos fiscalizadores.</p>
+      </div>
+      <div class="info-card">
+        <div class="icon amber"><i class="ti ti-file-description" aria-hidden="true"></i></div>
+        <h3>Bases de licitación</h3>
+        <p>Documento que define requisitos técnicos, económicos, plazos y criterios de evaluación.</p>
+      </div>
+      <div class="info-card">
+        <div class="icon red"><i class="ti ti-gavel" aria-hidden="true"></i></div>
+        <h3>Adjudicación</h3>
+        <p>Acto formal que declara al oferente ganador y da inicio al contrato.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIPOS -->
+  <section id="tipos" class="reveal">
+    <div class="section-label">Clasificación</div>
+    <h2>Tipos de licitación</h2>
+    <p class="lead">En Chile coexisten dos grandes sistemas de licitación con diferencias sustanciales en su regulación, transparencia y acceso.</p>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="setTab('comparacion')">Comparación general</button>
+      <button class="tab-btn" onclick="setTab('montos')">Umbrales y montos</button>
+      <button class="tab-btn" onclick="setTab('modalidades')">Modalidades</button>
+    </div>
+
+    <div id="tab-comparacion" class="tab-content active">
+      <div class="compare-grid">
+        <div class="compare-card pub">
+          <div class="compare-header pub">
+            <i class="ti ti-building-bank" aria-hidden="true"></i>
+            <h3>Licitación Pública</h3>
+          </div>
+          <div class="compare-body">
+            <div class="compare-row"><i class="ti ti-check pub-icon" aria-hidden="true"></i><span><strong>Entidad:</strong> Organismos del Estado (municipios, ministerios, servicios públicos)</span></div>
+            <div class="compare-row"><i class="ti ti-eye pub-icon" aria-hidden="true"></i><span><strong>Transparencia:</strong> Total. Todo publicado en mercadopublico.cl</span></div>
+            <div class="compare-row"><i class="ti ti-lock-open pub-icon" aria-hidden="true"></i><span><strong>Acceso:</strong> Abierta a cualquier proveedor registrado en ChileProveedores</span></div>
+            <div class="compare-row"><i class="ti ti-scale pub-icon" aria-hidden="true"></i><span><strong>Marco legal:</strong> Ley 19.886 y su reglamento (DS 250/2004)</span></div>
+            <div class="compare-row"><i class="ti ti-clock pub-icon" aria-hidden="true"></i><span><strong>Plazos:</strong> Fijados por ley según tipo y monto</span></div>
+            <div class="compare-row"><i class="ti ti-chart-bar pub-icon" aria-hidden="true"></i><span><strong>Criterios:</strong> Técnicos y económicos, ponderados y publicados</span></div>
+          </div>
+        </div>
+        <div class="compare-card priv">
+          <div class="compare-header priv">
+            <i class="ti ti-building-factory-2" aria-hidden="true"></i>
+            <h3>Licitación Privada</h3>
+          </div>
+          <div class="compare-body">
+            <div class="compare-row"><i class="ti ti-check priv-icon" aria-hidden="true"></i><span><strong>Entidad:</strong> Empresas privadas, inmobiliarias, constructoras</span></div>
+            <div class="compare-row"><i class="ti ti-eye-off priv-icon" aria-hidden="true"></i><span><strong>Transparencia:</strong> Restringida. Sin obligación de publicidad masiva</span></div>
+            <div class="compare-row"><i class="ti ti-lock priv-icon" aria-hidden="true"></i><span><strong>Acceso:</strong> Por invitación directa a empresas seleccionadas</span></div>
+            <div class="compare-row"><i class="ti ti-file-contract priv-icon" aria-hidden="true"></i><span><strong>Marco legal:</strong> Código Civil, normas sectoriales y bases propias</span></div>
+            <div class="compare-row"><i class="ti ti-adjustments priv-icon" aria-hidden="true"></i><span><strong>Plazos:</strong> Definidos por la empresa mandante</span></div>
+            <div class="compare-row"><i class="ti ti-target priv-icon" aria-hidden="true"></i><span><strong>Criterios:</strong> Flexibles, pueden incluir relaciones comerciales previas</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-montos" class="tab-content">
+      <div class="info-grid">
+        <div class="info-card">
+          <div class="icon teal"><i class="ti ti-shopping-cart" aria-hidden="true"></i></div>
+          <h3>Convenio Marco</h3>
+          <p>Hasta <strong>100 UTM</strong>. Compra directa desde catálogo. Bienes y servicios de uso frecuente.</p>
+        </div>
+        <div class="info-card">
+          <div class="icon blue"><i class="ti ti-file-dollar" aria-hidden="true"></i></div>
+          <h3>Licitación Menor Cuantía</h3>
+          <p>Entre <strong>10 y 100 UTM</strong>. Mínimo 3 cotizaciones. También llamada trato directo simple.</p>
+        </div>
+        <div class="info-card">
+          <div class="icon amber"><i class="ti ti-receipt" aria-hidden="true"></i></div>
+          <h3>Licitación Pública Simple</h3>
+          <p>Entre <strong>100 y 1.000 UTM</strong>. Publicación mínima de 5 días hábiles en plataforma.</p>
+        </div>
+        <div class="info-card">
+          <div class="icon red"><i class="ti ti-building-bridge" aria-hidden="true"></i></div>
+          <h3>Licitación Pública Mayor</h3>
+          <p>Sobre <strong>1.000 UTM</strong>. Publicación mínima de 10 días hábiles. Obligatoria para grandes obras.</p>
+        </div>
+      </div>
+      <div class="def-card" style="margin-top:0.5rem;">
+        <p><strong>Referencia UTM (2025):</strong> 1 UTM ≈ $67.294. Las obras de construcción de infraestructura pública superan habitualmente las 1.000 UTM, quedando sujetas al procedimiento más estricto.</p>
+      </div>
+    </div>
+
+    <div id="tab-modalidades" class="tab-content">
+      <div class="norm-grid">
+        <div class="norm-card">
+          <span class="norm-tag law">Pública</span>
+          <h3>Licitación Pública Abierta</h3>
+          <p>Llamado abierto sin restricción de participantes. Máxima competencia. Obligatoria sobre 1.000 UTM.</p>
+        </div>
+        <div class="norm-card teal-t">
+          <span class="norm-tag reg">Pública</span>
+          <h3>Licitación Pública Restringida</h3>
+          <p>Solo pueden participar proveedores que cumplan requisitos técnicos específicos (ej. especialidad en edificación hospitalaria).</p>
+        </div>
+        <div class="norm-card amber-t">
+          <span class="norm-tag tech">Privada</span>
+          <h3>Propuesta Privada</h3>
+          <p>Invitación a empresas seleccionadas. Común en proyectos inmobiliarios y obras industriales privadas.</p>
+        </div>
+        <div class="norm-card red-t">
+          <span class="norm-tag org">Mixta</span>
+          <h3>Trato o Contratación Directa</h3>
+          <p>Contratación sin licitación formal. Solo permite en causales tasadas por ley (urgencia, proveedor único, monto mínimo).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESO -->
+  <section id="proceso" class="reveal">
+    <div class="section-label">Paso a paso</div>
+    <h2>Proceso de licitación pública</h2>
+    <p class="lead">Haz clic en cada etapa para conocer su contenido, duración y actores responsables.</p>
+
+    <div class="steps">
+      <div class="step" onclick="toggleStep(this)">
+        <div class="step-dot">1</div>
+        <div class="step-head">
+          <span class="step-title"><i class="ti ti-clipboard-list" aria-hidden="true"></i> Elaboración de bases y términos de referencia</span>
+          <i class="ti ti-chevron-down" aria-hidden="true"></i>
+        </div>
+        <div class="step-body">
+          La entidad mandante define el objeto de la contratación, especificaciones técnicas, presupuesto disponible, criterios de evaluación y condiciones contractuales. En construcción, esta etapa incluye el diseño técnico, memorias de cálculo, especificaciones de materiales y planos. Las bases deben ser aprobadas por la unidad jurídica y técnica de la entidad.<br><br>
+          <strong>Duración:</strong> Variable (semanas a meses). <strong>Responsable:</strong> Unidad técnica + Departamento de Adquisiciones.
+        </div>
+      </div>
+      <div class="step" onclick="toggleStep(this)">
+        <div class="step-dot">2</div>
+        <div class="step-head">
+          <span class="step-title"><i class="ti ti-speakerphone" aria-hidden="true"></i> Publicación en mercadopublico.cl</span>
+          <i class="ti ti-chevron-down" aria-hidden="true"></i>
+        </div>
+        <div class="step-body">
+          Las bases y la convocatoria se publican en la plataforma oficial del Estado (www.mercadopublico.cl). El plazo mínimo de publicación varía según el monto: 5 días para licitaciones simples y 10 días para licitaciones sobre 1.000 UTM. Desde este momento, cualquier proveedor registrado puede acceder al proceso.<br><br>
+          <strong>Duración:</strong> Mínimo 5 a 10 días hábiles. <strong>Responsable:</strong> Operador de compras de la entidad.
+        </div>
+      </div>
+      <div class="step" onclick="toggleStep(this)">
+        <div class="step-dot">3</div>
+        <div class="step-head">
+          <span class="step-title"><i class="ti ti-message-question" aria-hidden="true"></i> Consultas y aclaraciones</span>
+          <i class="ti ti-chevron-down" aria-hidden="true"></i>
+        </div>
+        <div class="step-body">
+          Los oferentes pueden formular preguntas a través de la plataforma durante el período habilitado. Las respuestas se publican como aclaraciones o modificaciones a las bases, y son vinculantes para todos los participantes por igual. En proyectos de construcción complejos, esta etapa puede incluir visitas a terreno obligatorias.<br><br>
+          <strong>Duración:</strong> Definida en las bases. <strong>Responsable:</strong> Unidad técnica de la entidad.
+        </div>
+      </div>
+      <div class="step" onclick="toggleStep(this)">
+        <div class="step-dot">4</div>
+        <div class="step-head">
+          <span class="step-title"><i class="ti ti-upload" aria-hidden="true"></i> Presentación de ofertas</span>
+          <i class="ti ti-chevron-down" aria-hidden="true"></i>
+        </div>
+        <div class="step-body">
+          Los oferentes suben sus propuestas (técnica y económica) a la plataforma antes del cierre del proceso. Las ofertas se presentan en sobre cerrado electrónico. En construcción, la oferta técnica incluye metodología de trabajo, programa de obra, currículum de profesionales y plan de calidad; la económica incluye el presupuesto detallado.<br><br>
+          <strong>Duración:</strong> Hasta la fecha de cierre indicada. <strong>Responsable:</strong> Proveedores oferentes.
+        </div>
+      </div>
+      <div class="step" onclick="toggleStep(this)">
+        <div class="step-dot">5</div>
+        <div class="step-head">
+          <span class="step-title"><i class="ti ti-search" aria-hidden="true"></i> Evaluación de ofertas</span>
+          <i class="ti ti-chevron-down" aria-hidden="true"></i>
+        </div>
+        <div class="step-body">
+          Una comisión evaluadora analiza las ofertas según los criterios y ponderaciones fijadas en las bases (habitualmente: precio 40-60%, técnica 30-40%, experiencia 10-20%). El resultado se consigna en un acta de evaluación que debe publicarse en la plataforma. En obras de construcción, se evalúan también antecedentes legales, financieros y de seguridad laboral (SERNAGEOMIN, ISP).<br><br>
+          <strong>Duración:</strong> Definida en las bases. <strong>Responsable:</strong> Comisión evaluadora.
+        </div>
+      </div>
+      <div class="step" onclick="toggleStep(this)">
+        <div class="step-dot">6</div>
+        <div class="step-head">
+          <span class="step-title"><i class="ti ti-award" aria-hidden="true"></i> Adjudicación y contrato</span>
+          <i class="ti ti-chevron-down" aria-hidden="true"></i>
+        </div>
+        <div class="step-body">
+          La entidad emite la resolución de adjudicación, la que se publica en la plataforma. Todos los participantes quedan notificados. Luego se formaliza el contrato en un plazo no superior a 60 días corridos. En caso de desacuerdo, los oferentes pueden impugnar ante la Contraloría General de la República o el Tribunal de Contratación Pública.<br><br>
+          <strong>Duración:</strong> Publicación inmediata + contrato hasta 60 días. <strong>Responsable:</strong> Autoridad de la entidad licitante.
+        </div>
+      </div>
+      <div class="step" onclick="toggleStep(this)">
+        <div class="step-dot">7</div>
+        <div class="step-head">
+          <span class="step-title"><i class="ti ti-hammer" aria-hidden="true"></i> Ejecución, inspección y recepción</span>
+          <i class="ti ti-chevron-down" aria-hidden="true"></i>
+        </div>
+        <div class="step-body">
+          En obras de construcción, la ejecución está sujeta a la inspección técnica de obra (ITO), fiscalización del mandante y cumplimiento de normativa técnica (NCh, OGUC, especificaciones). La recepción puede ser provisional o definitiva. En contratos MOP se aplican las Bases Generales de Contratos de Obras Públicas y el DS MOP N° 75/2004.<br><br>
+          <strong>Duración:</strong> Según programa de obra. <strong>Responsable:</strong> Contratista + ITO + Mandante.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NORMATIVA -->
+  <section id="normativa" class="reveal">
+    <div class="section-label">Marco legal</div>
+    <h2>Normativa vigente en construcción</h2>
+    <p class="lead">El sector construcción en Chile opera bajo un conjunto de leyes, reglamentos y normas técnicas que regulan tanto el proceso de contratación como la ejecución de las obras.</p>
+
+    <div class="norm-grid" style="margin-bottom:2rem;">
+      <div class="norm-card">
+        <span class="norm-tag law">Ley</span>
+        <h3>Ley N° 19.886 (2003)</h3>
+        <p>Ley de Bases sobre Contratos Administrativos de Suministro y Prestación de Servicios. Regula todas las compras y contrataciones del Estado.</p>
+      </div>
+      <div class="norm-card teal-t">
+        <span class="norm-tag reg">Reglamento</span>
+        <h3>DS N° 250/2004 (MINECON)</h3>
+        <p>Reglamento de la Ley 19.886. Define procedimientos, plazos, umbrales de montos y obligaciones de las entidades compradoras.</p>
+      </div>
+      <div class="norm-card amber-t">
+        <span class="norm-tag reg">Reglamento MOP</span>
+        <h3>DS MOP N° 75/2004</h3>
+        <p>Bases Generales de Contratos de Obras Públicas. Regula la contratación de obras del Ministerio de Obras Públicas.</p>
+      </div>
+      <div class="norm-card red-t">
+        <span class="norm-tag law">Ley</span>
+        <h3>DFL N° 458 (LGUC 1976)</h3>
+        <p>Ley General de Urbanismo y Construcciones. Regula permisos, recepciones y condiciones técnicas de edificación en Chile.</p>
+      </div>
+      <div class="norm-card">
+        <span class="norm-tag tech">Técnica</span>
+        <h3>OGUC (DS N° 47/1992)</h3>
+        <p>Ordenanza General de Urbanismo y Construcciones. Define estándares técnicos, materiales y condiciones de habitabilidad.</p>
+      </div>
+      <div class="norm-card teal-t">
+        <span class="norm-tag tech">Norma</span>
+        <h3>Normas Chilenas (NCh)</h3>
+        <p>Series NCh 170 (hormigón), NCh 203 (acero), NCh 430 (sismo), entre otras. Emitidas por el INN y de aplicación obligatoria.</p>
+      </div>
+      <div class="norm-card amber-t">
+        <span class="norm-tag org">Organismo</span>
+        <h3>ChileCompra / Dirección ChileCompra</h3>
+        <p>Organismo rector del sistema de compras públicas. Administra mercadopublico.cl y ChileProveedores. Emite directivas de compras.</p>
+      </div>
+      <div class="norm-card red-t">
+        <span class="norm-tag org">Fiscalización</span>
+        <h3>Contraloría General de la República</h3>
+        <p>Fiscaliza la legalidad de los actos de la Administración. Recibe impugnaciones de procesos licitatorios y toma razón de contratos.</p>
+      </div>
+    </div>
+
+    <div class="def-card" style="border-left-color: var(--teal); background: var(--teal-l);">
+      <p style="color: #085041;"><strong>Tribunal de Contratación Pública:</strong> Órgano jurisdiccional especial creado por la Ley 19.886 para conocer y resolver las impugnaciones de los oferentes frente a actos u omisiones ilegales del proceso licitatorio. Sus resoluciones son vinculantes para el órgano licitante.</p>
+    </div>
+  </section>
+
+  <!-- EJEMPLOS -->
+  <section id="ejemplos" class="reveal">
+    <div class="section-label">Casos prácticos</div>
+    <h2>Ejemplos reales de licitaciones</h2>
+    <p class="lead">Casos representativos del sistema de licitaciones en el sector construcción e infraestructura en Chile.</p>
+
+    <div class="ex-card">
+      <div class="ex-header">
+        <div class="ex-num">1</div>
+        <div>
+          <strong>Construcción de Hospital — Sector Público</strong>
+          <div style="font-size:.82rem;color:#B5D4F4;margin-top:2px;">Ministerio de Salud / SERVIU</div>
+        </div>
+      </div>
+      <div class="ex-body">
+        <div class="ex-meta">
+          <span class="pill blue">Licitación Pública</span>
+          <span class="pill teal">Sobre 1.000 UTM</span>
+          <span class="pill amber">Infraestructura hospitalaria</span>
+        </div>
+        <p>El Ministerio de Salud licita la construcción de un hospital de mediana complejidad. Se publican bases en mercadopublico.cl, con planos y especificaciones técnicas. La evaluación pondera: precio (45%), experiencia en obras de salud (30%), propuesta técnica (15%) y plazo de ejecución (10%). Las empresas deben acreditar capital mínimo, inscripción en RENAC y tener profesionales especialistas. El contrato se firma con garantías de fiel cumplimiento y seriedad de la oferta.</p>
+      </div>
+    </div>
+
+    <div class="ex-card">
+      <div class="ex-header" style="background:var(--teal);">
+        <div class="ex-num">2</div>
+        <div>
+          <strong>Pavimentación de Calles — Municipalidad</strong>
+          <div style="font-size:.82rem;color:#9FE1CB;margin-top:2px;">Gobierno Local / SUBDERE</div>
+        </div>
+      </div>
+      <div class="ex-body">
+        <div class="ex-meta">
+          <span class="pill blue">Licitación Pública</span>
+          <span class="pill teal">100–1.000 UTM</span>
+          <span class="pill amber">Obras viales urbanas</span>
+        </div>
+        <p>Una municipalidad licita la pavimentación de 3 km de calles con fondos del Programa de Pavimentación Participativa (SUBDERE). Se realiza visita a terreno obligatoria. La oferta incluye programa de trabajo, método constructivo, plan de desvíos de tránsito y plan de seguridad. Participan pequeñas y medianas constructoras regionales. El plazo de publicación mínimo es de 10 días hábiles.</p>
+      </div>
+    </div>
+
+    <div class="ex-card">
+      <div class="ex-header" style="background:#3B6D11;">
+        <div class="ex-num">3</div>
+        <div>
+          <strong>Edificio Corporativo — Sector Privado</strong>
+          <div style="font-size:.82rem;color:#C0DD97;margin-top:2px;">Empresa privada / Propuesta privada</div>
+        </div>
+      </div>
+      <div class="ex-body">
+        <div class="ex-meta">
+          <span class="pill teal">Licitación Privada</span>
+          <span class="pill amber">Por invitación</span>
+          <span class="pill blue">Edificación comercial</span>
+        </div>
+        <p>Una empresa invita a 5 constructoras de reconocida trayectoria a presentar propuestas para la construcción de un edificio de 15 pisos en Santiago. Se entrega un anteproyecto con especificaciones generales y se solicita presupuesto, metodología BIM y plazo de ejecución. No existe obligación de publicidad ni de seguir procedimientos administrativos formales. La selección considera precio, referencia de obras similares y capacidad financiera de la empresa.</p>
+      </div>
+    </div>
+
+    <div class="ex-card">
+      <div class="ex-header" style="background:var(--amber);">
+        <div class="ex-num">4</div>
+        <div>
+          <strong>Concesión de Autopista — Obras Públicas</strong>
+          <div style="font-size:.82rem;color:#FAC775;margin-top:2px;">MOP / Coordinación de Concesiones</div>
+        </div>
+      </div>
+      <div class="ex-body">
+        <div class="ex-meta">
+          <span class="pill blue">Concesión pública</span>
+          <span class="pill amber">Mega proyecto</span>
+          <span class="pill teal">Ley de Concesiones</span>
+        </div>
+        <p>El MOP licita la concesión de una autopista interurbana bajo la Ley de Concesiones (MOP N° 900/1996). Las empresas internacionales presentan ofertas técnicas y financieras. El concesionario financiará, construirá y operará la autopista por 30 años, recuperando la inversión mediante peajes. La evaluación es altamente compleja: plan de negocios, ingeniería de valor, proyecciones de tráfico y garantías financieras.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- GLOSARIO -->
+  <section id="glosario" class="reveal">
+    <div class="section-label">Terminología</div>
+    <h2>Glosario de términos</h2>
+    <p class="lead">Principales conceptos que debes conocer para operar en el sistema de licitaciones chileno.</p>
+
+    <div class="glosario">
+      <details>
+        <summary><i class="ti ti-file-text" aria-hidden="true"></i> Bases de licitación <i class="ti ti-chevron-down arrow" aria-hidden="true"></i></summary>
+        <div class="def">Documento que contiene las condiciones administrativas y técnicas bajo las cuales se rige el proceso de licitación. Distingue entre Bases Administrativas Generales (BAG), Bases Administrativas Especiales (BAE) y Bases Técnicas (BT). Su modificación después del período de consultas requiere resolución fundada.</div>
+      </details>
+      <details>
+        <summary><i class="ti ti-user-check" aria-hidden="true"></i> Proveedor/Oferente <i class="ti ti-chevron-down arrow" aria-hidden="true"></i></summary>
+        <div class="def">Persona natural o jurídica que presenta una propuesta para ejecutar las obras, bienes o servicios licitados. Para participar en licitaciones públicas debe estar inscrito en el Registro de Proveedores del Estado (ChileProveedores) y estar al día en obligaciones tributarias y previsionales.</div>
+      </details>
+      <details>
+        <summary><i class="ti ti-hammer" aria-hidden="true"></i> ITO — Inspección Técnica de Obra <i class="ti ti-chevron-down arrow" aria-hidden="true"></i></summary>
+        <div class="def">Profesional o equipo técnico designado por el mandante para supervisar que la ejecución de la obra cumpla con los planos, especificaciones y normativa vigente. En obras públicas es una función obligatoria regulada por el MOP. Puede ordenar paralizaciones o modificaciones al contratista.</div>
+      </details>
+      <details>
+        <summary><i class="ti ti-shield" aria-hidden="true"></i> Garantías licitatorias <i class="ti ti-chevron-down arrow" aria-hidden="true"></i></summary>
+        <div class="def">Instrumentos financieros (boletas bancarias, pólizas de seguro, depósitos) que los oferentes y contratistas deben presentar para garantizar la seriedad de la oferta y el fiel cumplimiento del contrato. Pueden ser ejecutadas si el contratista incumple sus obligaciones.</div>
+      </details>
+      <details>
+        <summary><i class="ti ti-building-store" aria-hidden="true"></i> Mercado Público <i class="ti ti-chevron-down arrow" aria-hidden="true"></i></summary>
+        <div class="def">Plataforma electrónica oficial del Estado chileno (www.mercadopublico.cl) donde se publican todas las licitaciones públicas y se gestionan los procesos de compra. Administrada por la Dirección ChileCompra, permite a cualquier proveedor registrado participar en los procesos.</div>
+      </details>
+      <details>
+        <summary><i class="ti ti-certificate" aria-hidden="true"></i> RENAC — Registro Nacional de Contratistas <i class="ti ti-chevron-down arrow" aria-hidden="true"></i></summary>
+        <div class="def">Registro oficial del MOP donde deben inscribirse las empresas contratistas que deseen ejecutar obras públicas. Clasifica a los contratistas por especialidad (obras civiles, edificación, sanitario, eléctrico, etc.) y por capacidad económica. Obligatorio para participar en licitaciones MOP.</div>
+      </details>
+      <details>
+        <summary><i class="ti ti-coin" aria-hidden="true"></i> UTM — Unidad Tributaria Mensual <i class="ti ti-chevron-down arrow" aria-hidden="true"></i></summary>
+        <div class="def">Unidad de cuenta indexada usada como referencia para fijar umbrales en el sistema de compras públicas. Su valor se actualiza mensualmente según el IPC. En 2025, 1 UTM equivale aproximadamente a $67.294 pesos. Define si una compra requiere licitación pública simple (100-1.000 UTM) o mayor (sobre 1.000 UTM).</div>
+      </details>
+      <details>
+        <summary><i class="ti ti-gavel" aria-hidden="true"></i> Tribunal de Contratación Pública <i class="ti ti-chevron-down arrow" aria-hidden="true"></i></summary>
+        <div class="def">Órgano jurisdiccional especial con competencia para conocer y fallar acciones de impugnación contra actos u omisiones ilegales o arbitrarios de las entidades licitantes. Sus sentencias pueden ordenar la invalidación del proceso o la adjudicación a otro oferente.</div>
+      </details>
+      <details>
+        <summary><i class="ti ti-refresh" aria-hidden="true"></i> Trato Directo <i class="ti ti-chevron-down arrow" aria-hidden="true"></i></summary>
+        <div class="def">Modalidad excepcional de contratación sin licitación formal, permitida solo en causales específicas definidas en la ley: proveedor único, emergencia, seguridad nacional, entre otras. Debe justificarse mediante resolución fundada y publicarse en la plataforma. No puede usarse para eludir la obligación de licitar.</div>
+      </details>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta-band reveal">
+    <h2>Recursos oficiales</h2>
+    <p>Accede directamente a las plataformas y organismos reguladores del sistema de licitaciones en Chile.</p>
+    <div class="cta-links">
+      <a href="https://www.mercadopublico.cl" target="_blank" class="cta-link primary"><i class="ti ti-external-link" aria-hidden="true"></i> Mercado Público</a>
+      <a href="https://www.chilecompra.cl" target="_blank" class="cta-link secondary"><i class="ti ti-building-bank" aria-hidden="true"></i> ChileCompra</a>
+      <a href="https://www.mop.cl" target="_blank" class="cta-link secondary"><i class="ti ti-road" aria-hidden="true"></i> MOP</a>
+      <a href="https://www.minvu.gob.cl" target="_blank" class="cta-link secondary"><i class="ti ti-building" aria-hidden="true"></i> MINVU</a>
+      <a href="https://www.contraloria.cl" target="_blank" class="cta-link secondary"><i class="ti ti-shield-check" aria-hidden="true"></i> Contraloría</a>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <p>Guía interactiva sobre Licitaciones en Chile · Información con fines educativos · Verifique siempre la normativa vigente actualizada.</p>
+</footer>
+
+<script>
+function setTab(id) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+function toggleStep(el) {
+  el.classList.toggle('open');
+}
+
+const bar = document.getElementById('progress-bar');
+window.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const pct = (window.scrollY / (h.scrollHeight - h.clientHeight)) * 100;
+  bar.style.width = Math.min(pct, 100) + '%';
+});
+
+const reveals = document.querySelectorAll('.reveal');
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.08 });
+reveals.forEach(r => obs.observe(r));
+
+document.querySelectorAll('nav a').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const id = a.getAttribute('href').slice(1);
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+</script>
+</body>
+</html>
